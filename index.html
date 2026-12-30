@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrbitalVault | Native Stellar Escrow for Freelancers & Contractors</title>
+  <meta name="description" content="Zero-custody milestone escrow powered natively by Stellar Layer-1 Claimable Balances and 2-of-2 Co-Signed Multi-Sig Vaults." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --paper: #fcfbf8;
+      --ink: #181715;
+      --muted: #5d5952;
+      --line: #ddd8ce;
+      --accent: #1d3b32;
+      --accent-soft: #e7eeeb;
+      --gold: #8c6d3f;
+      --danger: #7f2d25;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(29, 59, 50, 0.25); }
+    a:hover { border-bottom-color: var(--accent); }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 244, 239, 0.92);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border: none;
+      color: var(--ink);
+    }
+    .nav-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      padding: 68px 0 48px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 4.6vw, 4rem);
+      font-weight: 500;
+      line-height: 1.06;
+      margin: 0 0 18px;
+      letter-spacing: -0.01em;
+    }
+    .lead {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 0 26px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+    .hero-stats strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .hero-stats span { color: var(--muted); font-size: 0.8rem; }
+
+    .orbit-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .orbit-card svg { width: 100%; max-width: 260px; height: auto; }
+    .orbit-caption {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    main { padding: 48px 0 80px; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .step-num {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card h2 {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+    .card p { font-size: 0.88rem; color: var(--muted); margin: 0 0 16px; }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 12px 0 5px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    button {
+      margin-top: 16px;
+      width: 100%;
+      padding: 12px 16px;
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fcfbf8;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    button:hover:not(:disabled) { opacity: 0.9; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.secondary {
+      background: transparent;
+      color: var(--accent);
+      margin-top: 10px;
+    }
+
+    .acct-box {
+      margin-top: 14px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      font-size: 0.79rem;
+    }
+    .acct-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; word-break: break-all; }
+    .bal { font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 6px 0 4px;
+    }
+    .mode-tab {
+      margin: 0;
+      padding: 9px 8px;
+      font-size: 0.76rem;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+    .mode-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .ledger-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 26px;
+    }
+    .ledger-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .ledger-head h3 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin: 0;
+    }
+    .log-list { list-style: none; padding: 0; margin: 0; }
+    .log-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #ece8df;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .log-item:last-child { border-bottom: none; }
+    .log-item.err strong { color: var(--danger); }
+    .status-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      min-height: 1.2em;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 28px;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 48px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .arch-grid { grid-template-columns: 1fr; }
+      .hero { padding: 44px 0 36px; }
+      .nav-meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="#1d3b32" stroke-width="1.2" />
+          <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-28 12 12)" stroke="#8c6d3f" stroke-width="1.1" />
+          <circle cx="12" cy="12" r="2.1" fill="#1d3b32" />
+        </svg>
+        OrbitalVault
+      </a>
+      <div class="nav-meta">
+        <span class="pill">Stellar Testnet Live</span>
+        <a href="https://github.com/Savit-eacc/orbitalvault-stellar" target="_blank" rel="noopener">GitHub Source</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow">Stellar Hacks: Full Orbit · Zero-Custody Escrow</div>
+      <h1>Trustless milestone escrow built directly on Stellar Layer 1.</h1>
+      <p class="lead">
+        No smart-contract audits, no custodian, and no 5% platform cut. OrbitalVault locks client funds on-chain using native Stellar Claimable Balances and 2-of-2 Co-Signed Multi-Sig Vaults so freelancers and buyers settle directly in 5 seconds.
+      </p>
+      <div class="hero-stats">
+        <div><strong>0.00001 XLM</strong><span>Native settlement fee</span></div>
+        <div><strong>~5 sec</strong><span>On-chain finality</span></div>
+        <div><strong>2 Modes</strong><span>Time-lock + 2-of-2 multi-sig</span></div>
+      </div>
+    </div>
+    <div class="orbit-card">
+      <svg viewBox="0 0 260 220" fill="none" aria-label="Dual-key Stellar escrow diagram">
+        <rect x="18" y="18" width="224" height="184" rx="4" stroke="#ddd8ce" stroke-width="1" />
+        <circle cx="130" cy="110" r="64" stroke="#1d3b32" stroke-width="1" stroke-dasharray="4 4" />
+        <ellipse cx="130" cy="110" rx="74" ry="26" transform="rotate(-22 130 110)" stroke="#8c6d3f" stroke-width="1.2" />
+        <ellipse cx="130" cy="110" rx="74" ry="26" transform="rotate(22 130 110)" stroke="#1d3b32" stroke-width="1.1" opacity="0.55" />
+        <circle cx="130" cy="110" r="18" fill="#1d3b32" />
+        <text x="130" y="114" text-anchor="middle" fill="#fcfbf8" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="600">XLM</text>
+        <circle cx="62" cy="136" r="6" fill="#8c6d3f" />
+        <text x="62" y="160" text-anchor="middle" fill="#5d5952" font-family="Plus Jakarta Sans, sans-serif" font-size="9">BUYER</text>
+        <circle cx="198" cy="84" r="6" fill="#1d3b32" />
+        <text x="198" y="68" text-anchor="middle" fill="#5d5952" font-family="Plus Jakarta Sans, sans-serif" font-size="9">FREELANCER</text>
+        <text x="130" y="191" text-anchor="middle" fill="#8c6d3f" font-family="Plus Jakarta Sans, sans-serif" font-size="8" letter-spacing="1.4">NATIVE LAYER-1 PREDICATES</text>
+      </svg>
+      <div class="orbit-caption">Every transaction below submits live to Horizon Testnet and links directly to Stellar Expert.</div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="grid-3">
+      <!-- Step 1 -->
+      <section class="card">
+        <div class="step-num">Step 01</div>
+        <h2>Fund Testnet Parties</h2>
+        <p>Generate fresh Stellar Testnet keypairs in your browser and fund both Buyer and Freelancer accounts via Friendbot (10,000 XLM each).</p>
+        <button id="btn-fund">Generate &amp; Fund Accounts</button>
+        <div id="buyer-box" class="acct-box" hidden>
+          <div class="acct-row"><strong>Buyer</strong><span class="bal" id="buyer-bal">0 XLM</span></div>
+          <div class="mono" id="buyer-pub"></div>
+          <div style="margin-top:4px;"><a id="buyer-exp" target="_blank" rel="noopener">View on Stellar Expert</a></div>
+        </div>
+        <div id="free-box" class="acct-box" hidden>
+          <div class="acct-row"><strong>Freelancer</strong><span class="bal" id="free-bal">0 XLM</span></div>
+          <div class="mono" id="free-pub"></div>
+          <div style="margin-top:4px;"><a id="free-exp" target="_blank" rel="noopener">View on Stellar Expert</a></div>
+        </div>
+        <div class="status-note" id="step1-status"></div>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="card">
+        <div class="step-num">Step 02</div>
+        <h2>Lock Milestone On-Chain</h2>
+        <p>Choose a native Stellar escrow primitive, enter the milestone amount, and submit the signed transaction directly to Horizon Testnet.</p>
+        <label>Escrow Mode</label>
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" data-mode="claimable">Time-Lock Claimable</button>
+          <button type="button" class="mode-tab" data-mode="multisig">2-of-2 Multi-Sig</button>
+        </div>
+        <label for="scope-input">Milestone Scope (Memo)</label>
+        <input id="scope-input" type="text" maxlength="26" value="Website Launch Milestone" />
+        <label for="amount-input">Escrow Amount (XLM)</label>
+        <input id="amount-input" type="number" min="1" step="1" value="50" />
+        <label id="window-label" for="window-select">Freelancer Claim Window</label>
+        <select id="window-select">
+          <option value="3600">1 hour (3,600s)</option>
+          <option value="86400" selected>24 hours (86,400s)</option>
+          <option value="604800">7 days (604,800s)</option>
+        </select>
+        <button id="btn-lock" disabled>Lock Funds on Stellar Testnet</button>
+        <div class="status-note" id="step2-status"></div>
+      </section>
+
+      <!-- Step 3 -->
+      <section class="card">
+        <div class="step-num">Step 03</div>
+        <h2>Settle &amp; Verify</h2>
+        <p>Execute final settlement on-chain. Mode A claims with the Freelancer key; Mode B requires both vault and Freelancer signatures (medThreshold = 2).</p>
+        <div id="active-escrow" class="acct-box" hidden>
+          <div class="acct-row"><strong id="active-mode-label">Active Escrow</strong><span class="bal" id="active-amt"></span></div>
+          <div class="mono" id="active-id"></div>
+          <div style="margin-top:4px;"><a id="active-tx-link" target="_blank" rel="noopener">Inspect lock transaction</a></div>
+        </div>
+        <button id="btn-settle" disabled>Claim / Co-Sign Release</button>
+        <button id="btn-refresh" class="secondary" disabled>Refresh Live Balances</button>
+        <div class="status-note" id="step3-status"></div>
+      </section>
+    </div>
+
+    <section class="ledger-panel">
+      <div class="ledger-head">
+        <h3>On-Chain Transaction Ledger</h3>
+        <span style="font-size:0.78rem; color:var(--muted);">horizon-testnet.stellar.org</span>
+      </div>
+      <ul id="log-list" class="log-list">
+        <li class="log-item">
+          <div><strong>Ready</strong> · Click <em>Generate &amp; Fund Accounts</em> in Step 01 to run live Stellar Testnet transactions.</div>
+          <span style="color:var(--muted); font-size:0.78rem;">No wallet extension required</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="arch-grid">
+      <div class="card">
+        <div class="step-num">Mode A</div>
+        <h2>Time-Locked Claimable Balance</h2>
+        <p>Uses <code>Operation.createClaimableBalance</code> with dual native predicates: Freelancer can claim before timeout (<code>predicateBeforeRelativeTime</code>), and Buyer automatically regains unconditional reclaim rights after expiry (<code>predicateNot</code>). Zero external custody.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">Mode B</div>
+        <h2>2-of-2 Co-Signed Multi-Sig Vault</h2>
+        <p>Creates a dedicated vault account with <code>low/med/highThreshold = 2</code>, master weight <code>1</code>, and Freelancer ed25519 signer weight <code>1</code>. Neither party can drain the vault unilaterally; both keys must co-sign release.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>OrbitalVault · Built by Savit for Stellar Hacks: Full Orbit (MIT License)</div>
+    <div>Testnet demonstration only · Zero custodial backend · Source bundled via esbuild</div>
+  </footer>
+
+  <script src="./dist/orbitalvault.bundle.js"></script>
+  <script>
+    const ov = window.OrbitalVaultApp;
+    const server = ov.createHorizonServer();
+
+    const state = {
+      mode: "claimable",
+      buyer: null,
+      freelancer: null,
+      active: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function shortKey(k) {
+      return k ? `${k.slice(0, 8)}...${k.slice(-8)}` : "";
+    }
+
+    function appendLog(title, detail, explorerUrl, isError = false) {
+      const list = $("log-list");
+      const li = document.createElement("li");
+      li.className = "log-item" + (isError ? " err" : "");
+      const left = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = title;
+      left.appendChild(strong);
+      left.appendChild(document.createTextNode(" · " + detail));
+      li.appendChild(left);
+      if (explorerUrl) {
+        const a = document.createElement("a");
+        a.href = explorerUrl;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = "Stellar Expert";
+        li.appendChild(a);
+      }
+      list.prepend(li);
+    }
+
+    async function refreshBalances() {
+      if (!state.buyer || !state.freelancer) return;
+      const [bBal, fBal] = await Promise.all([
+        ov.getXlmBalance(state.buyer.publicKey, server),
+        ov.getXlmBalance(state.freelancer.publicKey, server),
+      ]);
+      $("buyer-bal").textContent = `${bBal.toFixed(2)} XLM`;
+      $("free-bal").textContent = `${fBal.toFixed(2)} XLM`;
+    }
+
+    document.querySelectorAll(".mode-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.mode = btn.dataset.mode;
+        const showWindow = state.mode === "claimable";
+        $("window-label").style.display = showWindow ? "block" : "none";
+        $("window-select").style.display = showWindow ? "block" : "none";
+      });
+    });
+
+    $("btn-fund").addEventListener("click", async () => {
+      $("btn-fund").disabled = true;
+      $("step1-status").textContent = "Generating keypairs and requesting Testnet Friendbot funds...";
+      try {
+        const buyer = ov.generateKeypair();
+        const freelancer = ov.generateKeypair();
+        await Promise.all([
+          ov.fundTestnetAccount(buyer.publicKey),
+          ov.fundTestnetAccount(freelancer.publicKey),
+        ]);
+        state.buyer = buyer;
+        state.freelancer = freelancer;
+
+        $("buyer-pub").textContent = buyer.publicKey;
+        $("buyer-exp").href = ov.expertAccountUrl(buyer.publicKey);
+        $("buyer-box").hidden = false;
+
+        $("free-pub").textContent = freelancer.publicKey;
+        $("free-exp").href = ov.expertAccountUrl(freelancer.publicKey);
+        $("free-box").hidden = false;
+
+        await refreshBalances();
+        $("btn-lock").disabled = false;
+        $("btn-refresh").disabled = false;
+        $("step1-status").textContent = "Both accounts funded live on Stellar Testnet.";
+        appendLog("Accounts Funded", `Buyer ${shortKey(buyer.publicKey)} and Freelancer ${shortKey(freelancer.publicKey)} received 10,000 XLM each.`, ov.expertAccountUrl(buyer.publicKey));
+      } catch (err) {
+        $("step1-status").textContent = err.message;
+        appendLog("Funding Error", err.message, null, true);
+      } finally {
+        $("btn-fund").disabled = false;
+      }
+    });
+
+    $("btn-lock").addEventListener("click", async () => {
+      if (!state.buyer || !state.freelancer) return;
+      $("btn-lock").disabled = true;
+      const scope = $("scope-input").value.trim() || "OV Milestone";
+      const amount = Number($("amount-input").value);
+      $("step2-status").textContent = "Submitting signed escrow transaction to Horizon Testnet...";
+      try {
+        if (state.mode === "claimable") {
+          const secs = Number($("window-select").value);
+          const res = await ov.createMilestoneEscrow({
+            buyerSecret: state.buyer.secretKey,
+            freelancerPublicKey: state.freelancer.publicKey,
+            amountXlm: amount,
+            timeoutSeconds: secs,
+            scopeLabel: scope,
+            server,
+          });
+          state.active = res;
+          $("active-mode-label").textContent = "Claimable Balance Locked";
+          $("active-amt").textContent = `${Number(res.amountXlm).toFixed(2)} XLM`;
+          $("active-id").textContent = `Balance ID: ${res.balanceId}`;
+          $("active-tx-link").href = res.explorerUrl;
+          $("btn-settle").textContent = "Claim Milestone (Freelancer)";
+          appendLog("Time-Lock Escrow Created", `${Number(res.amountXlm).toFixed(2)} XLM locked for "${res.scopeLabel}" (ledger ${res.ledger}).`, res.explorerUrl);
+        } else {
+          const res = await ov.createMultisigVault({
+            buyerSecret: state.buyer.secretKey,
+            freelancerPublicKey: state.freelancer.publicKey,
+            depositXlm: amount,
+            scopeLabel: scope,
+            server,
+          });
+          state.active = res;
+          $("active-mode-label").textContent = "2-of-2 Multi-Sig Vault Live";
+          $("active-amt").textContent = `${Number(res.depositXlm).toFixed(2)} XLM`;
+          $("active-id").textContent = `Vault: ${res.vaultPublicKey}`;
+          $("active-tx-link").href = res.explorerUrl;
+          $("btn-settle").textContent = "Co-Sign & Release (2-of-2)";
+          appendLog("2-of-2 Vault Created", `${Number(res.depositXlm).toFixed(2)} XLM + 2.00 XLM reserve locked in ${shortKey(res.vaultPublicKey)} (ledger ${res.ledger}).`, res.explorerUrl);
+        }
+        $("active-escrow").hidden = false;
+        $("btn-settle").disabled = false;
+        await refreshBalances();
+        $("step2-status").textContent = "Locked on-chain. Ready to settle in Step 03.";
+      } catch (err) {
+        $("step2-status").textContent = err.message;
+        appendLog("Escrow Error", err.message, null, true);
+      } finally {
+        $("btn-lock").disabled = false;
+      }
+    });
+
+    $("btn-settle").addEventListener("click", async () => {
+      if (!state.active) return;
+      $("btn-settle").disabled = true;
+      $("step3-status").textContent = "Broadcasting settlement transaction to Stellar Testnet...";
+      try {
+        if (state.active.mode === "claimable_balance") {
+          const res = await ov.claimMilestone({
+            freelancerSecret: state.freelancer.secretKey,
+            balanceId: state.active.balanceId,
+            server,
+          });
+          appendLog("Milestone Claimed", `Freelancer claimed ${Number(state.active.amountXlm).toFixed(2)} XLM (ledger ${res.ledger}).`, res.explorerUrl);
+          $("step3-status").textContent = "Settled on-chain. Check live balances and Stellar Expert.";
+        } else {
+          const res = await ov.releaseMultisigPayment({
+            vaultMasterSecret: state.active.vaultMasterSecret,
+            freelancerSecret: state.freelancer.secretKey,
+            destinationPublicKey: state.freelancer.publicKey,
+            amountXlm: state.active.depositXlm,
+            server,
+          });
+          appendLog("2-of-2 Vault Released", `Co-signed release of ${Number(res.amountXlm).toFixed(2)} XLM to Freelancer (ledger ${res.ledger}).`, res.explorerUrl);
+          $("step3-status").textContent = "Co-signed settlement complete on-chain.";
+        }
+        state.active = null;
+        await refreshBalances();
+      } catch (err) {
+        $("step3-status").textContent = err.message;
+        appendLog("Settlement Error", err.message, null, true);
+        $("btn-settle").disabled = false;
+      }
+    });
+
+    $("btn-refresh").addEventListener("click", async () => {
+      await refreshBalances();
+      appendLog("Balances Refreshed", "Queried live account balances from Horizon Testnet.", ov.expertAccountUrl(state.buyer.publicKey));
+    });
+  </script>
+</body>
+</html>
