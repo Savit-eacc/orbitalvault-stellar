@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OrbitalVault v2.1 | Native Stellar Layer-1 Escrow &amp; Arbitrated Dispute Vaults</title>
-  <meta name="description" content="Zero-custody milestone escrow powered natively by Stellar Layer-1 Atomic Claimable Balance Batches, 2-of-2 Bilateral Vaults, and 2-of-3 Arbitrated Dispute Vaults with SHA-256 Memo.hash proofs and atomic accountMerge reserve sweeps." />
+  <title>OrbitalVault v3.0 | Stellar Layer-1 Escrow, Stablecoins &amp; Zero-Key AI Guardrails</title>
+  <meta name="description" content="Zero-custody Stellar Layer-1 escrow suite: atomic multi-asset stablecoin milestones, 2-of-2 and 2-of-3 arbitrated vaults with reserve sweeps, zero-key AI agent preAuthTx guardrails, XDR/SEP-0007 inspector, and stdio MCP server." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -37,7 +37,7 @@
     }
     a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(210, 174, 109, 0.28); }
     a:hover { border-bottom-color: var(--gold); }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 28px; }
 
     header {
       position: sticky; top: 0; z-index: 20;
@@ -60,7 +60,7 @@
     .wallet-btn:hover { background: var(--gold-soft); }
 
     .hero {
-      padding: 50px 0 36px;
+      padding: 48px 0 34px;
       display: grid; grid-template-columns: 1.32fr 0.68fr; gap: 38px; align-items: center;
       border-bottom: 1px solid var(--line);
     }
@@ -68,23 +68,23 @@
       font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
       color: var(--gold); margin-bottom: 10px;
     }
-    h1 { font-family: var(--serif); font-size: clamp(38px, 4.9vw, 60px); font-weight: 500; line-height: 1.02; margin-bottom: 14px; }
+    h1 { font-family: var(--serif); font-size: clamp(38px, 4.9vw, 58px); font-weight: 500; line-height: 1.02; margin-bottom: 14px; }
     h1 em { font-style: italic; color: var(--gold); }
-    .lead { color: var(--muted); font-size: 15px; max-width: 610px; margin-bottom: 22px; }
+    .lead { color: var(--muted); font-size: 15px; max-width: 630px; margin-bottom: 22px; }
     .hero-stats { display: flex; gap: 26px; flex-wrap: wrap; }
     .hero-stats strong { display: block; font-family: var(--serif); font-size: 27px; color: var(--gold); line-height: 1.05; }
     .hero-stats span { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
 
     .orbit-card {
       background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
-      padding: 22px; text-align: center;
+      padding: 20px; text-align: center;
     }
-    .orbit-card svg { width: 100%; max-width: 256px; height: auto; }
+    .orbit-card svg { width: 100%; max-width: 268px; height: auto; }
     .orbit-cap { font-size: 11px; color: var(--muted); margin-top: 8px; }
 
     .pipeline {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-      margin: 26px 0 22px;
+      margin: 24px 0 20px;
     }
     .pipe-step {
       padding: 10px 14px; border: 1px solid var(--line); background: var(--paper);
@@ -101,7 +101,7 @@
     .pipe-step.active .pipe-dot { border-color: var(--gold); color: var(--gold); }
 
     main { padding: 0 0 72px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 22px; }
     .card { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 20px; display: flex; flex-direction: column; }
     .step-num { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
     .card h2 { font-family: var(--serif); font-size: 25px; font-weight: 500; margin-bottom: 7px; line-height: 1.12; }
@@ -112,12 +112,12 @@
       width: 100%; padding: 8px 10px; font-family: var(--sans); font-size: 12.5px;
       border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink);
     }
-    textarea { font-family: var(--mono); font-size: 11px; min-height: 54px; resize: vertical; }
+    textarea { font-family: var(--mono); font-size: 11px; min-height: 52px; resize: vertical; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
 
     button {
-      margin-top: 12px; width: 100%; padding: 10px 13px;
-      font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-top: 11px; width: 100%; padding: 10px 13px;
+      font-family: var(--sans); font-size: 11.2px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
       border: 1px solid var(--gold); background: var(--gold); color: #090c10;
       border-radius: 3px; cursor: pointer; transition: opacity 0.15s ease;
     }
@@ -128,9 +128,9 @@
     button.danger:hover:not(:disabled) { background: rgba(224,108,101,0.1); }
     button.mini { width: auto; margin: 0; padding: 5px 10px; font-size: 10px; }
 
-    .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 3px; }
+    .mode-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 3px; }
     .mode-tab {
-      margin: 0; padding: 7px 5px; font-size: 10px; letter-spacing: 0.04em;
+      margin: 0; padding: 7px 4px; font-size: 9.6px; letter-spacing: 0.03em;
       background: transparent; color: var(--muted); border: 1px solid var(--line);
     }
     .mode-tab.active { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); }
@@ -141,10 +141,11 @@
     }
     .acct-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 2px; }
     .mono { font-family: var(--mono); font-size: 10px; word-break: break-all; color: #c7d0dc; }
-    .bal { font-weight: 700; color: var(--ok); white-space: nowrap; }
+    .bal { font-weight: 700; color: var(--ok); white-space: nowrap; font-size: 11.5px; }
+    .bal-sub { font-family: var(--mono); font-size: 10px; color: var(--gold); margin-top: 2px; }
     .hash-box {
       margin-top: 6px; padding: 7px 9px; background: #06080b; border: 1px solid var(--line);
-      font-family: var(--mono); font-size: 9.8px; color: var(--gold); word-break: break-all; border-radius: 3px;
+      font-family: var(--mono); font-size: 9.6px; color: var(--gold); word-break: break-all; border-radius: 3px;
     }
     .status-note { margin-top: 8px; font-size: 11.5px; color: var(--muted); min-height: 1.2em; }
 
@@ -157,7 +158,7 @@
     .countdown.expired { color: var(--ok); }
 
     .inspector-box {
-      margin-bottom: 22px; background: var(--paper); border: 1px solid var(--line);
+      margin-bottom: 20px; background: var(--paper); border: 1px solid var(--line);
       border-radius: 4px; padding: 20px;
     }
     .inspector-head {
@@ -167,10 +168,17 @@
     .inspector-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
     .kv { background: var(--paper-alt); border: 1px solid var(--line); padding: 9px 11px; border-radius: 3px; }
     .kv span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-    .kv strong { font-family: var(--mono); font-size: 13px; color: var(--gold); }
+    .kv strong { font-family: var(--mono); font-size: 12px; color: var(--gold); word-break: break-all; }
     .signer-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 7px 10px; border-bottom: 1px solid rgba(243,239,230,0.06); font-size: 11.5px; flex-wrap: wrap;
+    }
+
+    .xdr-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .xdr-raw {
+      margin-top: 10px; padding: 10px; background: #06080b; border: 1px solid var(--line);
+      border-radius: 3px; font-family: var(--mono); font-size: 10px; color: #c7d0dc;
+      max-height: 92px; overflow: auto; word-break: break-all;
     }
 
     .ledger-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 20px; }
@@ -188,13 +196,13 @@
     .log-item:last-child { border-bottom: none; }
     .log-item.err strong { color: var(--danger); }
 
-    .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+    .arch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
     footer {
       border-top: 1px solid var(--line); padding: 22px 0 42px;
       font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1020px) {
       .hero, .grid-3, .arch-grid, .pipeline, .inspector-grid { grid-template-columns: 1fr; }
       .nav-meta .hide-sm { display: none; }
     }
@@ -209,7 +217,7 @@
           <ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(-28 12 12)" stroke="#f3efe6" stroke-width="1" />
           <circle cx="12" cy="12" r="2.1" fill="#d2ae6d" />
         </svg>
-        OrbitalVault v2.1
+        OrbitalVault v3.0
       </a>
       <div class="nav-meta">
         <span class="pill hide-sm">Stellar Testnet Live</span>
@@ -221,28 +229,33 @@
 
   <section class="wrap hero">
     <div>
-      <div class="eyebrow">Stellar Hacks: Full Orbit · Native Layer-1 Escrow Suite</div>
-      <h1>Trustless milestone &amp; <em>arbitrated</em> escrow on Stellar Layer 1.</h1>
-      <p class="lead">Zero custodians, zero smart-contract bugs, 0.00001 XLM per op. Atomic multi-milestone batches with live auto-expiry reclaim, 2-of-2 bilateral vaults, and 2-of-3 arbitrated dispute vaults (<code>masterWeight=0</code>) with SHA-256 <code>Memo.hash</code> proofs and atomic <code>accountMerge</code> reserve sweeps.</p>
+      <div class="eyebrow">Stellar Hacks: Full Orbit · Native Layer-1 Escrow &amp; AI Guardrails</div>
+      <h1>Trustless escrow, <em>stablecoins</em> &amp; zero-key AI agents.</h1>
+      <p class="lead">Zero custodians, zero smart-contract bugs, 0.00001 XLM per op. Multi-asset <code>OVUSD</code>/<code>XLM</code> milestone batches, 2-of-2 &amp; 2-of-3 arbitrated vaults (<code>masterWeight=0</code>), and protocol-native <code>preAuthTx</code> AI agent spend guardrails with live XDR/<code>SEP-0007</code> inspection and a stdio MCP server.</p>
       <div class="hero-stats">
-        <div><strong>4 / 4</strong><span>Live Testnet E2E Tests</span></div>
-        <div><strong>masterWeight=0</strong><span>Zero creator rug risk</span></div>
-        <div><strong>0 Dust</strong><span>Atomic reserve sweep</span></div>
+        <div><strong>7 / 7</strong><span>Live E2E &amp; MCP Tests</span></div>
+        <div><strong>0 Keys</strong><span>Held by AI Agents</span></div>
+        <div><strong>0 Dust</strong><span>Atomic Reserve Sweeps</span></div>
       </div>
     </div>
     <div class="orbit-card">
-      <svg viewBox="0 0 260 220" fill="none" aria-label="2-of-3 Stellar arbitrated vault diagram">
-        <rect x="16" y="16" width="228" height="188" rx="4" stroke="rgba(243,239,230,0.14)" stroke-width="1" />
-        <polygon points="130,38 202,162 58,162" stroke="#d2ae6d" stroke-width="1" stroke-dasharray="4 4" fill="none" />
-        <circle cx="130" cy="118" r="24" fill="#18222d" stroke="#d2ae6d" stroke-width="1.2" />
-        <text x="130" y="122" text-anchor="middle" fill="#d2ae6d" font-family="JetBrains Mono, monospace" font-size="9">2 / 3</text>
-        <circle cx="130" cy="38" r="6" fill="#d2ae6d" />
-        <text x="130" y="29" text-anchor="middle" fill="#f3efe6" font-size="8" font-family="Plus Jakarta Sans, sans-serif">ARBITER (w=1)</text>
-        <circle cx="58" cy="162" r="6" fill="#5bc29a" />
-        <text x="58" y="180" text-anchor="middle" fill="#98a2ae" font-size="8" font-family="Plus Jakarta Sans, sans-serif">BUYER (w=1)</text>
-        <circle cx="202" cy="162" r="6" fill="#5bc29a" />
-        <text x="202" y="180" text-anchor="middle" fill="#98a2ae" font-size="8" font-family="Plus Jakarta Sans, sans-serif">FREELANCER (w=1)</text>
-        <text x="130" y="196" text-anchor="middle" fill="#d2ae6d" font-size="8" font-family="JetBrains Mono, monospace">MASTER WEIGHT = 0</text>
+      <svg viewBox="0 0 264 220" fill="none" aria-label="OrbitalVault v3.0 Layer-1 Architecture">
+        <rect x="14" y="14" width="236" height="192" rx="4" stroke="rgba(243,239,230,0.14)" stroke-width="1" />
+        <circle cx="132" cy="108" r="56" stroke="rgba(210,174,109,0.28)" stroke-dasharray="4 4" />
+        <circle cx="132" cy="108" r="26" fill="#18222d" stroke="#d2ae6d" stroke-width="1.2" />
+        <text x="132" y="106" text-anchor="middle" fill="#d2ae6d" font-family="JetBrains Mono, monospace" font-size="8.5">STELLAR</text>
+        <text x="132" y="117" text-anchor="middle" fill="#f3efe6" font-family="JetBrains Mono, monospace" font-size="8">L1</text>
+        <circle cx="132" cy="52" r="5.5" fill="#d2ae6d" />
+        <text x="132" y="38" text-anchor="middle" fill="#f3efe6" font-size="7.5" font-family="Plus Jakarta Sans, sans-serif">A: XLM / OVUSD BATCH</text>
+        <circle cx="188" cy="108" r="5.5" fill="#5bc29a" />
+        <text x="218" y="105" text-anchor="middle" fill="#98a2ae" font-size="7" font-family="Plus Jakarta Sans, sans-serif">B: 2/2</text>
+        <text x="218" y="115" text-anchor="middle" fill="#98a2ae" font-size="7" font-family="Plus Jakarta Sans, sans-serif">VAULT</text>
+        <circle cx="76" cy="108" r="5.5" fill="#5bc29a" />
+        <text x="46" y="105" text-anchor="middle" fill="#98a2ae" font-size="7" font-family="Plus Jakarta Sans, sans-serif">C: 2/3</text>
+        <text x="46" y="115" text-anchor="middle" fill="#98a2ae" font-size="7" font-family="Plus Jakarta Sans, sans-serif">ARBITER</text>
+        <circle cx="132" cy="164" r="5.5" fill="#d2ae6d" />
+        <text x="132" y="182" text-anchor="middle" fill="#d2ae6d" font-size="7.5" font-family="JetBrains Mono, monospace">D: preAuthTx AI GUARDRAIL</text>
+        <text x="132" y="196" text-anchor="middle" fill="#98a2ae" font-size="7" font-family="JetBrains Mono, monospace">ZERO PRIVATE KEYS + MCP</text>
       </svg>
       <div class="orbit-cap">Consensus-verified via Horizon Testnet &amp; Stellar Expert.</div>
     </div>
@@ -260,15 +273,17 @@
       <section class="card">
         <div class="step-num">Step 01</div>
         <h2>Fund Testnet Parties</h2>
-        <p>Generate and fund Buyer, Freelancer, and Neutral Arbiter accounts on Stellar Testnet via Friendbot (10,000 XLM each).</p>
+        <p>Generate and fund Buyer, Freelancer, and Neutral Arbiter accounts via Friendbot (10,000 XLM each). <code>OVUSD</code> issuer mints on demand in Mode A.</p>
         <button id="btn-fund">Generate &amp; Fund 3 Parties</button>
         <div id="buyer-box" class="acct-box" hidden>
           <div class="acct-row"><strong>Buyer</strong><span class="bal" id="buyer-bal">0 XLM</span></div>
+          <div class="bal-sub" id="buyer-ovusd" hidden></div>
           <div class="mono" id="buyer-pub"></div>
           <a id="buyer-exp" target="_blank" rel="noopener" style="font-size:10px;">Stellar Expert</a>
         </div>
         <div id="free-box" class="acct-box" hidden>
-          <div class="acct-row"><strong>Freelancer</strong><span class="bal" id="free-bal">0 XLM</span></div>
+          <div class="acct-row"><strong>Freelancer / Vendor</strong><span class="bal" id="free-bal">0 XLM</span></div>
+          <div class="bal-sub" id="free-ovusd" hidden></div>
           <div class="mono" id="free-pub"></div>
           <a id="free-exp" target="_blank" rel="noopener" style="font-size:10px;">Stellar Expert</a>
         </div>
@@ -282,19 +297,31 @@
 
       <section class="card">
         <div class="step-num">Step 02</div>
-        <h2>Anchor Proof &amp; Lock</h2>
-        <p>Scope text is hashed client-side via Web Crypto SHA-256 and stamped into <code>Memo.hash</code> on-chain.</p>
-        <label>Escrow Mode</label>
+        <h2>Configure &amp; Lock On-Chain</h2>
+        <p>Choose any native Stellar Layer-1 primitive. Deliverable scope is hashed client-side via SHA-256 into <code>Memo.hash</code>.</p>
+        <label>Protocol Mode</label>
         <div class="mode-tabs">
           <button type="button" class="mode-tab active" data-mode="batch">A: Batch</button>
           <button type="button" class="mode-tab" data-mode="2of2">B: 2-of-2</button>
           <button type="button" class="mode-tab" data-mode="2of3">C: 2-of-3</button>
+          <button type="button" class="mode-tab" data-mode="ai">D: AI Guard</button>
         </div>
-        <label for="spec-input">Deliverable Spec (SHA-256 -> Memo.hash)</label>
+
+        <div id="asset-wrap">
+          <label for="asset-select">Asset Rail (Mode A)</label>
+          <select id="asset-select">
+            <option value="XLM" selected>Native XLM</option>
+            <option value="OVUSD">OVUSD Testnet Stablecoin (auto trustline + mint 250)</option>
+          </select>
+        </div>
+
+        <label for="spec-input">Deliverable / Task Spec (SHA-256 -&gt; Memo.hash)</label>
         <textarea id="spec-input">Deliver responsive site with verified analytics and handover checklist.</textarea>
         <div class="hash-box" id="hash-preview">Computing SHA-256...</div>
+
         <label for="amount-input" id="amount-label">Milestone 1 Amount (XLM) · M2 = half</label>
         <input id="amount-input" type="number" min="2" step="1" value="20" />
+
         <label id="window-label" for="window-select">Claim Timeout Window</label>
         <select id="window-select">
           <option value="15">15 seconds (Live Expiry &amp; Refund Demo)</option>
@@ -302,6 +329,7 @@
           <option value="86400" selected>24 hours (86,400s)</option>
           <option value="604800">7 days (604,800s)</option>
         </select>
+
         <button id="btn-lock" disabled>Lock on Stellar Testnet</button>
         <button id="btn-freighter-sign" class="secondary" hidden>Sign &amp; Broadcast via Freighter</button>
         <div class="status-note" id="step2-status"></div>
@@ -309,8 +337,8 @@
 
       <section class="card">
         <div class="step-num">Step 03</div>
-        <h2>Settle, Attack-Test or Reclaim</h2>
-        <p>Test unauthorized solo spends (<code>tx_bad_auth</code>), claim or reclaim milestones, or co-sign release with atomic reserve sweep.</p>
+        <h2>Verify, Attack-Test or Settle</h2>
+        <p>Run consensus rejection proofs (<code>tx_bad_auth</code>), claim or reclaim milestones, or execute zero-key <code>preAuthTx</code> agent spends.</p>
 
         <div id="milestones-wrap" hidden></div>
 
@@ -323,13 +351,28 @@
           <div id="pair-wrap" hidden>
             <label for="signer-pair">Co-Signing Pair (Mode C)</label>
             <select id="signer-pair">
-              <option value="bf">Buyer + Freelancer (Happy Path -> Freelancer)</option>
-              <option value="fa">Freelancer + Arbiter (Dispute -> Freelancer)</option>
-              <option value="ba">Buyer + Arbiter (Dispute -> Refund Buyer)</option>
+              <option value="bf">Buyer + Freelancer (Happy Path -&gt; Freelancer)</option>
+              <option value="fa">Freelancer + Arbiter (Dispute -&gt; Freelancer)</option>
+              <option value="ba">Buyer + Arbiter (Dispute -&gt; Refund Buyer)</option>
             </select>
           </div>
           <button id="btn-attack" class="danger">Simulate Solo Attack (Prove tx_bad_auth)</button>
           <button id="btn-settle">Co-Sign Release + Sweep Reserve</button>
+        </div>
+
+        <div id="ai-actions" hidden>
+          <div class="acct-box">
+            <div class="acct-row"><strong>Mode D: AI Guardrail Vault</strong><span class="bal" id="ai-amt"></span></div>
+            <div class="mono" id="ai-vault-id"></div>
+            <div class="bal-sub" id="ai-preauth-status">No active preAuthTx grant yet.</div>
+          </div>
+          <label for="ai-cap-input">Exact Authorized Spend Cap (XLM)</label>
+          <input id="ai-cap-input" type="number" min="1" step="1" value="10" />
+          <button id="btn-ai-auth">Authorize Exact Spend (preAuthTx)</button>
+          <button id="btn-ai-tamper" class="danger" disabled>Simulate Tampered Spend (+1 XLM -&gt; tx_bad_auth)</button>
+          <button id="btn-ai-exec" disabled>Execute Zero-Key Agent Payout (0 Sigs)</button>
+          <button id="btn-ai-revoke" class="secondary" disabled>Revoke preAuthTx Grant On-Chain</button>
+          <button id="btn-ai-close" class="secondary">Close Vault &amp; Sweep Reserve</button>
         </div>
 
         <button id="btn-refresh" class="secondary" disabled>Refresh Live Balances</button>
@@ -354,6 +397,28 @@
       <div id="ins-signers"></div>
     </section>
 
+    <section class="inspector-box" id="xdr-box" hidden>
+      <div class="inspector-head">
+        <div>
+          <div class="step-num" style="margin-bottom:2px;">Decoded Envelope &amp; SEP-0007 URI</div>
+          <h3 style="font-family:var(--serif); font-size:23px; font-weight:500;">Live XDR Inspector</h3>
+        </div>
+        <div class="xdr-actions">
+          <button type="button" id="btn-copy-xdr" class="mini secondary">Copy XDR</button>
+          <button type="button" id="btn-copy-sep7" class="mini secondary">Copy SEP-0007 URI</button>
+          <a id="xdr-lab-link" target="_blank" rel="noopener" style="font-size:11px;">Inspect in Stellar Lab</a>
+        </div>
+      </div>
+      <div class="inspector-grid">
+        <div class="kv"><span>Tx Hash</span><strong id="xdr-hash">--</strong></div>
+        <div class="kv"><span>Source / Seq</span><strong id="xdr-src">--</strong></div>
+        <div class="kv"><span>Fee / Ops / Sigs</span><strong id="xdr-meta">--</strong></div>
+        <div class="kv"><span>Memo</span><strong id="xdr-memo">--</strong></div>
+      </div>
+      <div id="xdr-ops"></div>
+      <div class="xdr-raw" id="xdr-raw"></div>
+    </section>
+
     <section class="ledger-panel">
       <div class="ledger-head">
         <h3>On-Chain Transaction Ledger</h3>
@@ -362,7 +427,7 @@
       <ul id="log-list" class="log-list">
         <li class="log-item">
           <div><strong>Ready</strong> · Click <em>Generate &amp; Fund 3 Parties</em> in Step 01 to run live Horizon Testnet transactions.</div>
-          <span style="color:var(--muted);">Freighter optional</span>
+          <span style="color:var(--muted);">Zero-key MCP server included</span>
         </li>
       </ul>
     </section>
@@ -370,24 +435,29 @@
     <section class="arch-grid">
       <div class="card">
         <div class="step-num">Mode A</div>
-        <h2>Atomic Multi-Milestone Batch</h2>
-        <p>Locks up to 5 time-locked Claimable Balances in one atomic transaction with SHA-256 <code>Memo.hash</code>. Post-deadline, Freelancer claims fail and Buyer reclaims 100% trustlessly.</p>
+        <h2>Multi-Asset Milestone Batch</h2>
+        <p>Locks up to 5 Claimable Balances in native <code>XLM</code> or issued <code>OVUSD</code> stablecoin with SHA-256 <code>Memo.hash</code> and trustless post-expiry Buyer reclaim.</p>
       </div>
       <div class="card">
         <div class="step-num">Mode B</div>
-        <h2>2-of-2 Bilateral + Reserve Sweep</h2>
-        <p>Thresholds locked at 2. Solo spends return <code>tx_bad_auth</code>. Release atomically pays Freelancer, drops signer, and executes <code>accountMerge</code> returning ~2.0 XLM reserve to Buyer.</p>
+        <h2>2-of-2 Bilateral Vault</h2>
+        <p>Thresholds locked at 2. Solo spends fail with <code>tx_bad_auth</code>. Release atomically pays Freelancer and sweeps ~2.0 XLM reserve back to Buyer.</p>
       </div>
       <div class="card">
         <div class="step-num">Mode C</div>
-        <h2>2-of-3 Arbitrated + Reserve Sweep</h2>
-        <p>Sets <code>masterWeight = 0</code> with Buyer, Freelancer, and Neutral Arbiter (weight 1 each, threshold 2). Resolves disputes with zero dust left on the ledger.</p>
+        <h2>2-of-3 Arbitrated Vault</h2>
+        <p>Sets <code>masterWeight=0</code> with Buyer, Freelancer, and Neutral Arbiter (w=1 each, threshold 2). Atomic 5-op settlement leaves zero dust.</p>
+      </div>
+      <div class="card">
+        <div class="step-num">Mode D</div>
+        <h2>Zero-Key AI Guardrail</h2>
+        <p>Hash-locks one exact spend via <code>preAuthTx</code>. AI agents settle with zero private keys, tampered amounts fail on-chain, and Buyer can revoke anytime.</p>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
-    <div>OrbitalVault v2.1 · MIT License · Stellar Hacks: Full Orbit</div>
+    <div>OrbitalVault v3.0 · MIT License · Stellar Hacks: Full Orbit · <code>npm run mcp</code></div>
     <div>Testnet demonstration · Zero custodial backend · esbuild zero-CDN bundle</div>
   </footer>
 
@@ -397,11 +467,16 @@
     const server = ov.createHorizonServer();
     const state = {
       mode: "batch",
+      assetCode: "XLM",
+      ovusdConfig: null,
       buyer: null,
       freelancer: null,
       arbiter: null,
       freighterPub: null,
       active: null,
+      aiGrant: null,
+      lastXdr: "",
+      lastSep7: "",
       receipts: [],
       tickTimer: null,
     };
@@ -415,6 +490,38 @@
         el.classList.remove("done", "active");
         if (i < num) el.classList.add("done");
         else if (i === num) el.classList.add("active");
+      }
+    }
+
+    function showDecodedXdr(xdrBase64) {
+      if (!xdrBase64) return;
+      try {
+        const d = ov.decodeTransactionXdr(xdrBase64);
+        state.lastXdr = d.xdr;
+        state.lastSep7 = d.sep0007Uri;
+        $("xdr-hash").textContent = shortKey(d.hash);
+        $("xdr-src").textContent = `${shortKey(d.source)} (#${d.sequence.slice(-6)})`;
+        $("xdr-meta").textContent = `${d.fee} stroops / ${d.operationCount} ops / ${d.signatureCount} sigs`;
+        $("xdr-memo").textContent = d.memoType === "none" ? "none" : `${d.memoType}: ${d.memoValue.slice(0, 18)}${d.memoValue.length > 18 ? "..." : ""}`;
+        $("xdr-lab-link").href = d.labUrl;
+        const opsEl = $("xdr-ops");
+        opsEl.innerHTML = "";
+        d.operations.forEach((o, i) => {
+          const row = document.createElement("div");
+          row.className = "signer-row";
+          const detail = [
+            o.amount ? `${Number(o.amount).toFixed(2)} ${o.assetCode || "XLM"}` : null,
+            o.destination ? `-> ${shortKey(o.destination)}` : null,
+            o.signerType ? `signer:${o.signerType}(w=${o.signerWeight})` : null,
+            o.masterWeight !== null ? `masterWeight=${o.masterWeight}` : null,
+          ].filter(Boolean).join(" · ");
+          row.innerHTML = `<span><strong>Op #${i + 1}: ${o.type}</strong> <span class="mono">${shortKey(o.source)}</span></span><span class="mono" style="color:var(--gold);">${detail || "ok"}</span>`;
+          opsEl.appendChild(row);
+        });
+        $("xdr-raw").textContent = d.xdr;
+        $("xdr-box").hidden = false;
+      } catch (err) {
+        $("xdr-box").hidden = true;
       }
     }
 
@@ -462,6 +569,16 @@
       $("buyer-bal").textContent = `${b.toFixed(2)} XLM`;
       $("free-bal").textContent = `${f.toFixed(2)} XLM`;
       $("arb-bal").textContent = `${a.toFixed(2)} XLM`;
+      if (state.ovusdConfig) {
+        const [bu, fu] = await Promise.all([
+          ov.getAssetBalance(state.buyer.publicKey, state.ovusdConfig, server),
+          ov.getAssetBalance(state.freelancer.publicKey, state.ovusdConfig, server),
+        ]);
+        $("buyer-ovusd").textContent = `Stablecoin: ${bu.toFixed(2)} OVUSD`;
+        $("free-ovusd").textContent = `Stablecoin: ${fu.toFixed(2)} OVUSD`;
+        $("buyer-ovusd").hidden = false;
+        $("free-ovusd").hidden = false;
+      }
     }
 
     async function loadInspector(vaultPub) {
@@ -478,6 +595,8 @@
         ins.signers.forEach((s) => {
           const role = s.isMaster
             ? "Vault Master Key"
+            : s.type === "preauth_tx"
+            ? "preAuthTx Hash-Lock"
             : state.buyer && s.key === state.buyer.publicKey
             ? "Buyer"
             : state.freelancer && s.key === state.freelancer.publicKey
@@ -504,6 +623,7 @@
         return;
       }
       wrap.hidden = false;
+      const code = state.active.assetCode || "XLM";
       state.active.milestones.forEach((m, idx) => {
         const item = document.createElement("div");
         item.className = "ms-item";
@@ -514,8 +634,8 @@
           ? "Reclaimed by Buyer"
           : rem > 0
           ? `Expires in ${rem}s`
-          : "Expired — Buyer reclaim unlocked";
-        item.innerHTML = `<div class="acct-row"><strong>M${m.index}: ${m.label}</strong><span class="bal">${Number(m.amountXlm).toFixed(2)} XLM</span></div><div class="mono">ID: ${shortKey(m.balanceId)}</div><div class="countdown ${rem === 0 && m.status === "locked" ? "expired" : ""}">${statusText}</div>`;
+          : "Expired, Buyer reclaim unlocked";
+        item.innerHTML = `<div class="acct-row"><strong>M${m.index}: ${m.label}</strong><span class="bal">${Number(m.amountXlm).toFixed(2)} ${code}</span></div><div class="mono">ID: ${shortKey(m.balanceId)}</div><div class="countdown ${rem === 0 && m.status === "locked" ? "expired" : ""}">${statusText}</div>`;
         if (m.status === "locked") {
           const actions = document.createElement("div");
           actions.className = "ms-actions";
@@ -537,6 +657,7 @@
 
     async function handleMilestoneAction(idx, action) {
       const m = state.active.milestones[idx];
+      const code = state.active.assetCode || "XLM";
       $("step3-status").textContent = action === "claim" ? "Claiming milestone..." : "Attempting post-expiry Buyer reclaim...";
       try {
         const res = action === "claim"
@@ -545,13 +666,14 @@
         m.status = action === "claim" ? "claimed" : "reclaimed";
         setStage(4);
         renderMilestones();
+        showDecodedXdr(res.xdr);
         await refreshBalances();
         appendLog(
           action === "claim" ? `M${m.index} Claimed` : `M${m.index} Reclaimed`,
-          `${Number(m.amountXlm).toFixed(2)} XLM settled (ledger ${res.ledger})`,
+          `${Number(m.amountXlm).toFixed(2)} ${code} settled (ledger ${res.ledger})`,
           res.explorerUrl,
           false,
-          { action, milestone: m.index, hash: res.hash, ledger: res.ledger, explorerUrl: res.explorerUrl }
+          { action, assetCode: code, milestone: m.index, hash: res.hash, ledger: res.ledger, explorerUrl: res.explorerUrl }
         );
         $("step3-status").textContent = `M${m.index} ${m.status} on-chain.`;
       } catch (err) {
@@ -561,8 +683,39 @@
       }
     }
 
+    async function ensureOvusdReady() {
+      if (state.ovusdConfig) return state.ovusdConfig;
+      const issuer = ov.generateKeypair();
+      await ov.fundTestnetAccount(issuer.publicKey);
+      const minted = await ov.issueTestnetStablecoin({
+        issuerSecret: issuer.secretKey,
+        recipientSecrets: [state.buyer.secretKey, state.freelancer.secretKey],
+        amount: "250.0000000",
+        assetCode: "OVUSD",
+        server,
+      });
+      state.ovusdConfig = { code: "OVUSD", issuer: issuer.publicKey };
+      showDecodedXdr(minted.xdr);
+      appendLog("OVUSD Issued", `250.00 OVUSD minted + trustlines active (ledger ${minted.ledger})`, minted.explorerUrl, false, { action: "ovusd_mint", hash: minted.hash, ledger: minted.ledger, issuer: issuer.publicKey, explorerUrl: minted.explorerUrl });
+      return state.ovusdConfig;
+    }
+
     $("spec-input").addEventListener("input", updateHashPreview);
     updateHashPreview();
+
+    $("btn-copy-xdr").addEventListener("click", async () => {
+      if (!state.lastXdr) return;
+      await navigator.clipboard.writeText(state.lastXdr);
+      $("btn-copy-xdr").textContent = "Copied XDR";
+      setTimeout(() => { $("btn-copy-xdr").textContent = "Copy XDR"; }, 1400);
+    });
+
+    $("btn-copy-sep7").addEventListener("click", async () => {
+      if (!state.lastSep7) return;
+      await navigator.clipboard.writeText(state.lastSep7);
+      $("btn-copy-sep7").textContent = "Copied URI";
+      setTimeout(() => { $("btn-copy-sep7").textContent = "Copy SEP-0007 URI"; }, 1400);
+    });
 
     $("btn-freighter").addEventListener("click", async () => {
       try {
@@ -602,12 +755,21 @@
         btn.classList.add("active");
         state.mode = btn.dataset.mode;
         const isBatch = state.mode === "batch";
+        const isAi = state.mode === "ai";
+        $("asset-wrap").style.display = isBatch ? "block" : "none";
         $("window-label").style.display = isBatch ? "block" : "none";
         $("window-select").style.display = isBatch ? "block" : "none";
         $("amount-label").textContent = isBatch
-          ? "Milestone 1 Amount (XLM) · M2 = half"
+          ? "Milestone 1 Amount · M2 = half"
+          : isAi
+          ? "AI Guardrail Vault Deposit (XLM)"
           : "Vault Deposit Amount (XLM)";
+        $("btn-lock").textContent = isAi ? "Deploy AI Guardrail Vault" : "Lock on Stellar Testnet";
       });
+    });
+
+    $("asset-select").addEventListener("change", () => {
+      state.assetCode = $("asset-select").value;
     });
 
     $("btn-fund").addEventListener("click", async () => {
@@ -623,6 +785,10 @@
         state.buyer = buyer;
         state.freelancer = freelancer;
         state.arbiter = arbiter;
+        state.ovusdConfig = null;
+        state.aiGrant = null;
+        $("buyer-ovusd").hidden = true;
+        $("free-ovusd").hidden = true;
 
         $("buyer-pub").textContent = buyer.publicKey;
         $("buyer-exp").href = ov.expertAccountUrl(buyer.publicKey);
@@ -654,9 +820,14 @@
       if (state.tickTimer) { clearInterval(state.tickTimer); state.tickTimer = null; }
       const spec = $("spec-input").value.trim();
       const amount = Number($("amount-input").value);
-      $("step2-status").textContent = "Broadcasting escrow transaction to Horizon Testnet...";
+      $("step2-status").textContent = "Broadcasting transaction to Horizon Testnet...";
       try {
         if (state.mode === "batch") {
+          let assetConfig = null;
+          if ($("asset-select").value === "OVUSD") {
+            $("step2-status").textContent = "Issuing OVUSD Testnet stablecoin & trustlines...";
+            assetConfig = await ensureOvusdReady();
+          }
           const secs = Number($("window-select").value);
           const m2 = Math.max(1, Math.round(amount / 2));
           const res = await ov.createMilestoneBatch({
@@ -667,14 +838,17 @@
               { label: "Deliverable 2", amountXlm: m2, timeoutSeconds: secs === 15 ? 15 : secs * 2 },
             ],
             deliverableSpec: spec,
+            assetConfig,
             server,
           });
           state.active = res;
           $("vault-actions").hidden = true;
+          $("ai-actions").hidden = true;
           $("inspector-box").hidden = true;
           renderMilestones();
+          showDecodedXdr(res.xdr);
           state.tickTimer = setInterval(renderMilestones, 1000);
-          appendLog("Atomic Batch Locked", `${Number(res.totalXlm).toFixed(2)} XLM across 2 milestones (ledger ${res.ledger})`, res.explorerUrl, false, { action: "batch_lock", hash: res.hash, ledger: res.ledger, proofHash: res.proofHash, explorerUrl: res.explorerUrl });
+          appendLog(`Atomic ${res.assetCode} Batch Locked`, `${Number(res.totalXlm).toFixed(2)} ${res.assetCode} across 2 milestones (ledger ${res.ledger})`, res.explorerUrl, false, { action: "batch_lock", assetCode: res.assetCode, hash: res.hash, ledger: res.ledger, proofHash: res.proofHash, explorerUrl: res.explorerUrl });
         } else if (state.mode === "2of2") {
           const res = await ov.createMultisigVault({
             buyerSecret: state.buyer.secretKey,
@@ -685,6 +859,7 @@
           });
           state.active = res;
           $("milestones-wrap").hidden = true;
+          $("ai-actions").hidden = true;
           $("vault-actions").hidden = false;
           $("pair-wrap").hidden = true;
           $("active-mode-label").textContent = "Mode B 2-of-2 Bilateral Vault";
@@ -693,9 +868,10 @@
           $("active-tx-link").href = res.explorerUrl;
           $("btn-settle").disabled = false;
           $("btn-attack").disabled = false;
+          showDecodedXdr(res.xdr);
           await loadInspector(res.vaultPublicKey);
           appendLog("2-of-2 Vault Created", `${Number(res.depositXlm).toFixed(2)} XLM locked (ledger ${res.ledger})`, res.explorerUrl, false, { action: "vault_2of2_create", hash: res.hash, ledger: res.ledger, vaultPublicKey: res.vaultPublicKey, explorerUrl: res.explorerUrl });
-        } else {
+        } else if (state.mode === "2of3") {
           const res = await ov.createArbitratedVault({
             buyerSecret: state.buyer.secretKey,
             freelancerPublicKey: state.freelancer.publicKey,
@@ -706,6 +882,7 @@
           });
           state.active = res;
           $("milestones-wrap").hidden = true;
+          $("ai-actions").hidden = true;
           $("vault-actions").hidden = false;
           $("pair-wrap").hidden = false;
           $("active-mode-label").textContent = "Mode C 2-of-3 Vault (masterWeight=0)";
@@ -714,11 +891,35 @@
           $("active-tx-link").href = res.explorerUrl;
           $("btn-settle").disabled = false;
           $("btn-attack").disabled = false;
+          showDecodedXdr(res.xdr);
           await loadInspector(res.vaultPublicKey);
           appendLog("2-of-3 Arbitrated Vault", `${Number(res.depositXlm).toFixed(2)} XLM locked with masterWeight=0 (ledger ${res.ledger})`, res.explorerUrl, false, { action: "vault_2of3_create", hash: res.hash, ledger: res.ledger, vaultPublicKey: res.vaultPublicKey, proofHash: res.proofHash, explorerUrl: res.explorerUrl });
+        } else {
+          const res = await ov.createAgentGuardrailVault({
+            buyerSecret: state.buyer.secretKey,
+            depositXlm: amount,
+            agentLabel: "OV-Agent",
+            server,
+          });
+          state.active = res;
+          state.aiGrant = null;
+          $("milestones-wrap").hidden = true;
+          $("vault-actions").hidden = true;
+          $("ai-actions").hidden = false;
+          $("ai-amt").textContent = `${Number(res.depositXlm).toFixed(2)} XLM`;
+          $("ai-vault-id").textContent = `Vault: ${res.vaultPublicKey}`;
+          $("ai-preauth-status").textContent = "masterWeight=0, Buyer weight=2 admin. Ready to authorize preAuthTx.";
+          $("btn-ai-auth").disabled = false;
+          $("btn-ai-tamper").disabled = true;
+          $("btn-ai-exec").disabled = true;
+          $("btn-ai-revoke").disabled = true;
+          $("btn-ai-close").disabled = false;
+          showDecodedXdr(res.xdr);
+          await loadInspector(res.vaultPublicKey);
+          appendLog("Mode D AI Vault Deployed", `${Number(res.depositXlm).toFixed(2)} XLM locked with masterWeight=0 (ledger ${res.ledger})`, res.explorerUrl, false, { action: "ai_vault_create", hash: res.hash, ledger: res.ledger, vaultPublicKey: res.vaultPublicKey, explorerUrl: res.explorerUrl });
         }
         await refreshBalances();
-        $("step2-status").textContent = "Locked on-chain. Proceed to Step 03.";
+        $("step2-status").textContent = "Deployed on-chain. Proceed to Step 03.";
       } catch (err) {
         $("step2-status").textContent = err.message;
         appendLog("Lock Error", err.message, null, true);
@@ -727,8 +928,137 @@
       }
     });
 
+    $("btn-ai-auth").addEventListener("click", async () => {
+      if (!state.active || state.active.mode !== "agent_guardrail") return;
+      $("btn-ai-auth").disabled = true;
+      const cap = Number($("ai-cap-input").value);
+      $("step3-status").textContent = `Adding preAuthTx signer for exact ${cap} XLM payout...`;
+      try {
+        const res = await ov.authorizeAgentSpend({
+          buyerSecret: state.buyer.secretKey,
+          vaultPublicKey: state.active.vaultPublicKey,
+          destinationPublicKey: state.freelancer.publicKey,
+          amountXlm: cap,
+          validForSeconds: 3600,
+          taskSpec: $("spec-input").value.trim(),
+          server,
+        });
+        state.aiGrant = res;
+        $("ai-preauth-status").textContent = `Authorized: ${Number(res.amountXlm).toFixed(2)} XLM (${shortKey(res.preAuthHashHex)})`;
+        $("btn-ai-tamper").disabled = false;
+        $("btn-ai-exec").disabled = false;
+        $("btn-ai-revoke").disabled = false;
+        showDecodedXdr(res.unsignedAgentXdr);
+        await loadInspector(state.active.vaultPublicKey);
+        appendLog("preAuthTx Authorized", `Exact ${Number(res.amountXlm).toFixed(2)} XLM spend hash-locked (ledger ${res.ledger})`, res.explorerUrl, false, { action: "ai_authorize", hash: res.hash, preAuthHashHex: res.preAuthHashHex, explorerUrl: res.explorerUrl });
+        $("step3-status").textContent = "Grant active. Test tamper rejection, execute zero-key, or revoke.";
+      } catch (err) {
+        $("step3-status").textContent = err.message;
+        appendLog("Authorize Error", err.message, null, true);
+      } finally {
+        $("btn-ai-auth").disabled = false;
+      }
+    });
+
+    $("btn-ai-tamper").addEventListener("click", async () => {
+      if (!state.active || !state.aiGrant) return;
+      $("btn-ai-tamper").disabled = true;
+      const tampered = Number(state.aiGrant.amountXlm) + 1;
+      $("step3-status").textContent = `Submitting tampered ${tampered.toFixed(2)} XLM spend (0 sigs)...`;
+      try {
+        const res = await ov.testTamperedAgentSpend({
+          vaultPublicKey: state.active.vaultPublicKey,
+          destinationPublicKey: state.freelancer.publicKey,
+          tamperedAmountXlm: tampered,
+          server,
+        });
+        if (res.rejected) {
+          $("step3-status").textContent = `Tampered spend blocked on-chain: ${res.txResultCode}`;
+          appendLog("Tampered Agent Rejected", `+1 XLM alteration blocked by consensus (${res.txResultCode}).`, ov.expertAccountUrl(state.active.vaultPublicKey), false, { action: "ai_tamper_rejected", txResultCode: res.txResultCode });
+        }
+      } catch (err) {
+        appendLog("Tamper Test Error", err.message, null, true);
+      } finally {
+        $("btn-ai-tamper").disabled = false;
+      }
+    });
+
+    $("btn-ai-exec").addEventListener("click", async () => {
+      if (!state.active || !state.aiGrant) return;
+      $("btn-ai-exec").disabled = true;
+      $("btn-ai-revoke").disabled = true;
+      $("step3-status").textContent = "Executing preAuthTx payment with ZERO private keys...";
+      try {
+        const res = await ov.executeGuardedAgentSpend({
+          unsignedAgentXdr: state.aiGrant.unsignedAgentXdr,
+          server,
+        });
+        state.aiGrant = null;
+        setStage(4);
+        $("ai-preauth-status").textContent = `Executed with ${res.signatureCount} signatures. Grant consumed.`;
+        $("btn-ai-tamper").disabled = true;
+        showDecodedXdr(res.xdr);
+        await loadInspector(state.active.vaultPublicKey);
+        await refreshBalances();
+        appendLog("Zero-Key Agent Payout", `Settled with signatureCount=${res.signatureCount} (ledger ${res.ledger})`, res.explorerUrl, false, { action: "ai_execute", hash: res.hash, ledger: res.ledger, signatureCount: res.signatureCount, explorerUrl: res.explorerUrl });
+        $("step3-status").textContent = "Executed zero-key on-chain.";
+      } catch (err) {
+        const code = err?.response?.data?.extras?.result_codes?.transaction || err.message;
+        $("step3-status").textContent = `Blocked on-chain: ${code}`;
+        appendLog("Zero-Key Execute Rejected", `Horizon returned ${code}`, null, true);
+      }
+    });
+
+    $("btn-ai-revoke").addEventListener("click", async () => {
+      if (!state.active || !state.aiGrant) return;
+      $("btn-ai-revoke").disabled = true;
+      $("step3-status").textContent = "Revoking preAuthTx signer on-chain...";
+      try {
+        const res = await ov.revokeAgentSpend({
+          buyerSecret: state.buyer.secretKey,
+          vaultPublicKey: state.active.vaultPublicKey,
+          preAuthHashHex: state.aiGrant.preAuthHashHex,
+          server,
+        });
+        $("ai-preauth-status").textContent = "Grant revoked on-chain. Executing now will fail.";
+        showDecodedXdr(res.xdr);
+        await loadInspector(state.active.vaultPublicKey);
+        appendLog("preAuthTx Revoked", `Removed hash-lock ${shortKey(res.preAuthHashHex)} (ledger ${res.ledger})`, res.explorerUrl, false, { action: "ai_revoke", hash: res.hash, ledger: res.ledger, explorerUrl: res.explorerUrl });
+        $("step3-status").textContent = "Revoked. Try clicking Execute to verify rejection.";
+      } catch (err) {
+        $("step3-status").textContent = err.message;
+        appendLog("Revoke Error", err.message, null, true);
+      }
+    });
+
+    $("btn-ai-close").addEventListener("click", async () => {
+      if (!state.active || state.active.mode !== "agent_guardrail") return;
+      $("btn-ai-close").disabled = true;
+      $("step3-status").textContent = "Stripping signers & merging reserve back to Buyer...";
+      try {
+        const res = await ov.closeAgentVault({
+          buyerSecret: state.buyer.secretKey,
+          vaultPublicKey: state.active.vaultPublicKey,
+          server,
+        });
+        state.active = null;
+        state.aiGrant = null;
+        setStage(4);
+        $("inspector-box").hidden = true;
+        $("ai-preauth-status").textContent = "Vault closed cleanly (0 dust).";
+        showDecodedXdr(res.xdr);
+        await refreshBalances();
+        appendLog("AI Vault Closed & Swept", `Reserve merged to Buyer (ledger ${res.ledger})`, res.explorerUrl, false, { action: "ai_vault_close", hash: res.hash, ledger: res.ledger, explorerUrl: res.explorerUrl });
+        $("step3-status").textContent = "AI vault closed (404 on Horizon).";
+      } catch (err) {
+        $("step3-status").textContent = err.message;
+        appendLog("Close Vault Error", err.message, null, true);
+        $("btn-ai-close").disabled = false;
+      }
+    });
+
     $("btn-attack").addEventListener("click", async () => {
-      if (!state.active || state.active.mode === "claimable_batch") return;
+      if (!state.active || state.active.mode === "claimable_batch" || state.active.mode === "agent_guardrail") return;
       $("btn-attack").disabled = true;
       $("step3-status").textContent = "Submitting unauthorized single-signer payment...";
       try {
@@ -751,7 +1081,7 @@
     });
 
     $("btn-settle").addEventListener("click", async () => {
-      if (!state.active || state.active.mode === "claimable_batch") return;
+      if (!state.active || state.active.mode === "claimable_batch" || state.active.mode === "agent_guardrail") return;
       $("btn-settle").disabled = true;
       $("btn-attack").disabled = true;
       $("step3-status").textContent = "Broadcasting co-signed release + atomic accountMerge sweep...";
@@ -766,6 +1096,7 @@
             sweepReserveToBuyer: true,
             server,
           });
+          showDecodedXdr(res.xdr);
           appendLog("2-of-2 Released & Swept", `${Number(res.amountXlm).toFixed(2)} XLM paid + vault reserve merged back to Buyer (ledger ${res.ledger})`, res.explorerUrl, false, { action: res.action, hash: res.hash, ledger: res.ledger, reserveSweptTo: res.reserveSweptTo, explorerUrl: res.explorerUrl });
         } else {
           const pair = $("signer-pair").value;
@@ -787,6 +1118,7 @@
             sweepReserve: true,
             server,
           });
+          showDecodedXdr(res.xdr);
           appendLog("2-of-3 Resolved & Swept", `${chosen.label} (${Number(res.amountXlm).toFixed(2)} XLM + reserve swept, ledger ${res.ledger})`, res.explorerUrl, false, { action: res.action, pair: chosen.label, hash: res.hash, ledger: res.ledger, resolutionHash: res.resolutionHash, explorerUrl: res.explorerUrl });
         }
         state.active = null;
@@ -806,13 +1138,14 @@
 
     $("btn-export").addEventListener("click", () => {
       const payload = {
-        project: "OrbitalVault v2.1",
+        project: "OrbitalVault v3.0",
         network: "Stellar Testnet",
         exportedAt: new Date().toISOString(),
         parties: state.buyer ? {
           buyer: state.buyer.publicKey,
           freelancer: state.freelancer.publicKey,
           arbiter: state.arbiter.publicKey,
+          ovusdIssuer: state.ovusdConfig ? state.ovusdConfig.issuer : null,
         } : null,
         transactions: state.receipts,
       };
@@ -820,7 +1153,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "orbitalvault-v2.1-audit-receipt.json";
+      a.download = "orbitalvault-v3.0-audit-receipt.json";
       document.body.appendChild(a);
       a.click();
       a.remove();

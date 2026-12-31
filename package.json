@@ -1,7 +1,7 @@
 {
   "name": "orbitalvault-stellar",
-  "version": "2.1.0",
-  "description": "Zero-custody milestone and 2-of-3 arbitrated dispute escrow powered natively by Stellar Layer 1 with SHA-256 Memo.hash proofs and atomic accountMerge reserve sweeps.",
+  "version": "3.0.0",
+  "description": "Zero-custody Stellar Layer-1 escrow suite: atomic multi-asset stablecoin milestones, 2-of-2/2-of-3 arbitrated vaults with reserve sweeps, zero-key AI agent preAuthTx guardrails, XDR/SEP-0007 inspector, and stdio MCP server.",
   "main": "src/escrow.mjs",
   "repository": {
     "type": "git",
@@ -12,15 +12,19 @@
   },
   "scripts": {
     "test": "node --test",
-    "build": "esbuild src/browser.mjs --bundle --format=iife --global-name=OrbitalVaultApp --platform=browser --minify --outfile=dist/orbitalvault.bundle.js"
+    "build": "esbuild src/browser.mjs --bundle --format=iife --global-name=OrbitalVaultApp --platform=browser --minify --outfile=dist/orbitalvault.bundle.js",
+    "mcp": "node src/mcp-server.mjs"
   },
   "keywords": [
     "stellar",
     "escrow",
     "claimable-balance",
     "multisig",
-    "horizon",
-    "web3"
+    "preauthtx",
+    "ai-agent",
+    "mcp",
+    "stablecoin",
+    "horizon"
   ],
   "author": "Savit",
   "license": "MIT",
