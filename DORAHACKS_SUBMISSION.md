@@ -1,4 +1,4 @@
-# DoraHacks Submission Packet: OrbitalVault v2.0
+# DoraHacks Submission Packet: OrbitalVault v2.1
 
 **Hackathon:** Stellar Hacks: Full Orbit (`https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail`)
 **Deadline:** January 1, 2027 (09:00 UTC)
@@ -10,38 +10,42 @@
 ---
 
 ## Project Name
-OrbitalVault v2.0
+OrbitalVault v2.1
 
 ## Tagline (One Liner)
-Zero-custody multi-milestone and 2-of-3 arbitrated dispute escrow powered natively by Stellar Layer 1 with SHA-256 Memo.hash proof anchoring.
+Zero-custody multi-milestone and 2-of-3 arbitrated dispute escrow powered natively by Stellar Layer 1 with SHA-256 Memo.hash proofs and atomic accountMerge reserve sweeps.
 
 ## Full Description (Copy-Paste)
-Independent freelancers and small contractors regularly lose 5% to 10% in platform escrow fees and wait days for payout holds. OrbitalVault v2.0 replaces custodial escrow with three native Stellar Layer-1 primitives running directly in the browser with zero backend server, zero smart-contract custodian, and 5-second finality at 0.00001 XLM per operation.
+Independent freelancers and small contractors lose 5% to 10% in platform escrow fees and wait days for payout holds. OrbitalVault v2.1 eliminates custodial escrow completely using three native Stellar Layer-1 primitives running directly in the browser with zero backend server, zero smart-contract exploits, and 5-second finality at 0.00001 XLM per operation.
 
-Three native Layer-1 escrow modes:
-1. Mode A (Atomic Multi-Milestone Batch): Locks 1 to 5 time-locked Claimable Balances inside a single atomic Stellar transaction using predicateBeforeRelativeTime and predicateNot, anchored to a SHA-256 hash of the deliverable specification via Memo.hash.
-2. Mode B (2-of-2 Bilateral Multi-Sig Vault): Creates a dedicated vault account enforcing low, med, and high thresholds of 2 with buyer/vault key weight 1 and freelancer signer weight 1. Single-signature attempts fail on-chain (tx_bad_auth).
-3. Mode C (2-of-3 Arbitrated Dispute Vault): Permanently neuters the vault master key (masterWeight = 0) and installs Buyer, Freelancer, and Neutral Arbiter as equal weight-1 signers with threshold 2. Normal delivery settles with Buyer + Freelancer; disputes resolve cleanly with Freelancer + Arbiter payout or Buyer + Arbiter refund, stamping the resolution note hash into Memo.hash.
+Three native Layer-1 escrow modes (zero orphaned dust accounts):
+1. Mode A (Atomic Multi-Milestone Batch + Live Auto-Expiry Reclaim): Locks 1 to 5 time-locked Claimable Balances in one atomic transaction anchored to a SHA-256 deliverable spec hash via Memo.hash. Post-deadline, Freelancer claims are blocked on-chain and Buyer reclaims 100% trustlessly.
+2. Mode B (2-of-2 Bilateral Vault + Atomic Reserve Sweep): Dedicated vault enforcing thresholds of 2. Unilateral spend attempts fail on-chain (tx_bad_auth). Co-signed release atomically pays Freelancer, drops signer, lowers thresholds, and calls accountMerge returning 100% of the ~2.0 XLM reserve to Buyer.
+3. Mode C (2-of-3 Arbitrated Dispute Vault + Atomic 5-Op Reserve Sweep): Permanently neuters the vault master key (masterWeight = 0) and installs Buyer, Freelancer, and Neutral Arbiter as equal weight-1 signers with threshold 2. Any 2 parties can settle or refund while atomically removing all signers, zeroing thresholds, and sweeping the ~3.0 XLM reserve cleanly back to Buyer.
 
-Extras built in:
-- Optional Freighter wallet extension integration (with 1-click Friendbot Testnet accounts for zero-friction judge testing).
-- Live Web Crypto SHA-256 deliverable proof preview before signing.
-- 1-click Audit Receipt JSON export bundling every live transaction hash, ledger number, proof hash, and Stellar Expert URL.
-- Zero external CDN JavaScript (single minified esbuild bundle).
+Built-in judge verification tools:
+- Live 4-stage settlement pipeline tracker.
+- Live Horizon Vault Signer Inspector (real consensus-verified masterWeight, thresholds, subentryCount, and signer keys).
+- Live "Simulate Solo Attack (Prove tx_bad_auth)" button.
+- 15-second live expiry option so judges can watch timeout auto-reclaim unlock in real time.
+- Optional Freighter wallet extension connect & XDR signing.
+- 1-click Audit Receipt JSON export and zero external CDN JavaScript (482.3 KB esbuild bundle).
 
 ## How Judges Can Test Live in 45 Seconds
 1. Open https://savit-eacc.github.io/orbitalvault-stellar/
 2. Click "Generate & Fund 3 Parties" to fund Buyer, Freelancer, and Neutral Arbiter via Friendbot.
-3. Select Mode A (Atomic Batch), Mode B (2-of-2 Vault), or Mode C (2-of-3 Arbitrated Vault), edit the deliverable spec to watch the SHA-256 Memo.hash update live, and click "Lock on Stellar Testnet".
-4. In Step 03, settle (or choose Freelancer + Arbiter to simulate a dispute payout in Mode C), verify live balances, click any Stellar Expert link, and click "Export Audit Receipt JSON".
+3. For Mode A expiry demo: select "15 seconds (Live Expiry & Refund Demo)", lock the batch, wait 15 seconds, watch the countdown flip, try Claim (blocked on-chain), then click Reclaim (Buyer gets 100% back).
+4. For Mode C dispute demo: pick "C: 2-of-3", lock on-chain, inspect masterWeight=0 in the live Signer Inspector, click "Simulate Solo Attack" to prove tx_bad_auth live, then execute "Freelancer + Arbiter (Dispute -> Freelancer)" and watch the accountMerge sweep close the vault cleanly with zero dust remaining.
 
-## Verified Live Testnet Proof (From `npm test` -> 3 / 3 PASS)
-- Mode A Atomic Batch Create (Memo.hash 568317a07f864e98e5e4044be965c04b1d01f145a7bf9abea4cb2dc331a0b669): https://stellar.expert/explorer/testnet/tx/9cdd68c64603d707b1e62ef66c5101e99850c08e56ea861ffdc552e2b4ec2234
-- Mode A Claim Milestone 1: https://stellar.expert/explorer/testnet/tx/5e5e45082617bbb2e4692bf1f111f525e05480fb974991a7a74ce67b2eb29116
-- Mode B 2-of-2 Vault Create (solo signer rejected with tx_bad_auth): https://stellar.expert/explorer/testnet/tx/03ace259f2ff49e513c7b11e80cd9f4cf97b41c2794b96b242f9e0fade0190e6
-- Mode B 2-of-2 Co-Signed Release: https://stellar.expert/explorer/testnet/tx/4dbd7151b0291506ca897df316bb8a6db96840724c33eedc5139407a5e3855f3
-- Mode C 2-of-3 Arbitrated Vault (masterWeight=0, Memo.hash 05522063b57fcf156c8c07ed1c203446fcd4cc02e4d8691eabefdbef62bec4e3): https://stellar.expert/explorer/testnet/tx/f199355934c8a2f303b5cba8dfaea45127ba9d97a84e143756412a66bb010893
-- Mode C Freelancer + Arbiter Dispute Resolution: https://stellar.expert/explorer/testnet/tx/0e8bd9c88cac077d085ab72eda53e73b21e7c0f76b78f42def2e25de68761c
+## Verified Live Testnet Proof (`npm test` -> 4 / 4 PASS)
+- Mode A Batch Create: https://stellar.expert/explorer/testnet/tx/a9c7d546956e8d990498a4d9d092fbd38c3b7af5b5d53973433b825b7ee7e06b
+- Mode A Milestone 1 Claim: https://stellar.expert/explorer/testnet/tx/3e4dc7a44de83f333e150cd241c2aa99299412e79bd6385ea6ffd53796c32942
+- Mode A Expiry Create (12s): https://stellar.expert/explorer/testnet/tx/a224a3625f5da7a20536f76992706de8a33385dab8fd59e0596d4bed97fdcb12
+- Mode A Post-Expiry Buyer Reclaim: https://stellar.expert/explorer/testnet/tx/bcbc88cd3416ea939865e3cc1f7ac3a6a9628c79b833d410124778daf01f865e
+- Mode B 2-of-2 Vault Create: https://stellar.expert/explorer/testnet/tx/91f8e0734dd791f6470bce18ea23df8bea967aa88383c8d61463b809213869e4
+- Mode B Co-Signed Release + Atomic Reserve Sweep: https://stellar.expert/explorer/testnet/tx/f11f1118116a2ea3c85137a5e7ccddabe1ac4fde12a726107a8d1e0c9bbca33e
+- Mode C 2-of-3 Arbitrated Vault (masterWeight=0): https://stellar.expert/explorer/testnet/tx/588176662629ef1c85a531d06f8ff0f4b9aaa957d2b7b13d12ed5cf2e882f694
+- Mode C Freelancer+Arbiter Payout + Atomic 5-Op Sweep: https://stellar.expert/explorer/testnet/tx/ff3ddad2d41b475c030dd6f31e4366bf5a2c772349b4e0cb4506d2fcd55e1eea
 
 ## Local Verification
-Run `npm install && npm test` inside the repository to reproduce all 3 live Stellar Testnet integration tests and on-chain tx_bad_auth rejections.
+Run `npm install && npm test` inside the repository to reproduce all 4 live Stellar Testnet integration tests, post-expiry claim rejections, tx_bad_auth rejections, and accountMerge vault closures.

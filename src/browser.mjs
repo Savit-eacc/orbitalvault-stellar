@@ -12,12 +12,15 @@ import {
   expertTxUrl,
   fundTestnetAccount,
   generateKeypair,
+  getVaultInspector,
   getXlmBalance,
   reclaimExpiredMilestone,
   releaseArbitratedVault,
   releaseMultisigPayment,
   sha256Hex,
+  signAndSubmitWithFreighter,
   submitSignedXdr,
+  testUnauthorizedSpend,
 } from "./escrow.mjs";
 
 export {
@@ -34,10 +37,13 @@ export {
   expertTxUrl,
   fundTestnetAccount,
   generateKeypair,
+  getVaultInspector,
   getXlmBalance,
   reclaimExpiredMilestone,
   releaseArbitratedVault,
   releaseMultisigPayment,
   sha256Hex,
+  signAndSubmitWithFreighter,
   submitSignedXdr,
+  testUnauthorizedSpend,
 };

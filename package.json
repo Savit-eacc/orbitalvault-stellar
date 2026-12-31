@@ -1,8 +1,12 @@
 {
   "name": "orbitalvault-stellar",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "2.1.0",
+  "description": "Zero-custody milestone and 2-of-3 arbitrated dispute escrow powered natively by Stellar Layer 1 with SHA-256 Memo.hash proofs and atomic accountMerge reserve sweeps.",
+  "main": "src/escrow.mjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Savit-eacc/orbitalvault-stellar.git"
+  },
   "directories": {
     "test": "test"
   },
@@ -10,9 +14,16 @@
     "test": "node --test",
     "build": "esbuild src/browser.mjs --bundle --format=iife --global-name=OrbitalVaultApp --platform=browser --minify --outfile=dist/orbitalvault.bundle.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "stellar",
+    "escrow",
+    "claimable-balance",
+    "multisig",
+    "horizon",
+    "web3"
+  ],
+  "author": "Savit",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"

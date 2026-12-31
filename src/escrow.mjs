@@ -71,6 +71,80 @@ export async function getXlmBalance(publicKey, server = createHorizonServer()) {
   return native ? Number(native.balance) : 0;
 }
 
+/**
+ * Live Horizon account & signer inspector for multi-sig vaults.
+ */
+export async function getVaultInspector(publicKey, server = createHorizonServer()) {
+  const account = await server.loadAccount(publicKey);
+  const native = account.balances.find((b) => b.asset_type === "native");
+  return {
+    publicKey,
+    xlmBalance: native ? Number(native.balance) : 0,
+    subentryCount: Number(account.subentry_count || 0),
+    thresholds: {
+      low: account.thresholds.low_threshold,
+      med: account.thresholds.med_threshold,
+      high: account.thresholds.high_threshold,
+    },
+    signers: (account.signers || []).map((s) => ({
+      key: s.key,
+      weight: s.weight,
+      type: s.type,
+      isMaster: s.key === publicKey,
+    })),
+    explorerUrl: expertAccountUrl(publicKey),
+  };
+}
+
+/**
+ * Intentionally submit an unauthorized single-signer payment to Horizon Testnet
+ * and return the consensus rejection codes (proving tx_bad_auth live).
+ */
+export async function testUnauthorizedSpend({
+  vaultPublicKey,
+  unauthorizedSecret,
+  destinationPublicKey,
+  amountXlm,
+  server = createHorizonServer(),
+}) {
+  const signerKp = Keypair.fromSecret(unauthorizedSecret);
+  const vaultAccount = await server.loadAccount(vaultPublicKey);
+  const amt = formatXlm(amountXlm);
+
+  const tx = new TransactionBuilder(vaultAccount, {
+    fee: BASE_FEE,
+    networkPassphrase: NETWORK_PASSPHRASE,
+  })
+    .addMemo(Memo.text("OV-Solo-Test"))
+    .addOperation(
+      Operation.payment({
+        destination: destinationPublicKey,
+        asset: Asset.native(),
+        amount: amt,
+      })
+    )
+    .setTimeout(60)
+    .build();
+
+  tx.sign(signerKp);
+  try {
+    const unexpected = await server.submitTransaction(tx);
+    return {
+      rejected: false,
+      hash: unexpected.hash,
+      txResultCode: "tx_success",
+      opResultCodes: [],
+    };
+  } catch (err) {
+    const rc = err?.response?.data?.extras?.result_codes || {};
+    return {
+      rejected: true,
+      txResultCode: rc.transaction || "tx_failed",
+      opResultCodes: rc.operations || [],
+    };
+  }
+}
+
 function sanitizeMemo(label, fallback = "OrbitalVault") {
   const clean = String(label || fallback)
     .replace(/[^\x20-\x7E]/g, "")
@@ -89,8 +163,6 @@ function assertTimeoutSeconds(timeoutSeconds) {
 
 /**
  * Mode A (Single): Native Layer-1 Time-Locked Claimable Balance Escrow.
- * - Freelancer can claim before deadline (relative to ledger close time).
- * - Buyer automatically regains unconditional reclaim rights after deadline.
  */
 export async function createMilestoneEscrow({
   buyerSecret,
@@ -150,6 +222,7 @@ export async function createMilestoneEscrow({
     ledger: submitted.ledger,
     amountXlm: amt,
     timeoutSeconds: secs,
+    expiresAtMs: Date.now() + secs * 1000,
     buyerPublicKey: buyerKp.publicKey(),
     freelancerPublicKey,
     scopeLabel: sanitizeMemo(scopeLabel, "OV-Escrow"),
@@ -217,7 +290,13 @@ export async function createMilestoneBatch({
     throw new Error(`Expected ${normalized.length} claimable balances, got ${balanceIds.length}.`);
   }
 
-  const enriched = normalized.map((m, i) => ({ ...m, balanceId: balanceIds[i] }));
+  const nowMs = Date.now();
+  const enriched = normalized.map((m, i) => ({
+    ...m,
+    balanceId: balanceIds[i],
+    expiresAtMs: nowMs + m.timeoutSeconds * 1000,
+    status: "locked",
+  }));
 
   return {
     mode: "claimable_batch",
@@ -309,8 +388,6 @@ export async function reclaimExpiredMilestone({
 
 /**
  * Mode B: Native Layer-1 2-of-2 Co-Signed Multi-Sig Escrow Vault.
- * Buyer creates a dedicated vault account, funds it, and enforces medThreshold=2
- * with Vault/Buyer (weight 1) + Freelancer (weight 1). Neither party can spend alone.
  */
 export async function createMultisigVault({
   buyerSecret,
@@ -378,43 +455,67 @@ export async function createMultisigVault({
 }
 
 /**
- * Release funds from a 2-of-2 vault with BOTH signatures (Vault/Buyer key + Freelancer key).
+ * Release funds from a 2-of-2 vault with BOTH signatures.
+ * When buyerPublicKey is provided and sweepReserveToBuyer=true, atomically removes
+ * the Freelancer signer, lowers thresholds, and calls accountMerge to return 100% of
+ * the remaining ~2.0 XLM vault reserve cleanly back to the Buyer (zero dust accounts).
  */
 export async function releaseMultisigPayment({
   vaultMasterSecret,
   freelancerSecret,
   destinationPublicKey,
   amountXlm,
+  buyerPublicKey = null,
+  sweepReserveToBuyer = true,
   server = createHorizonServer(),
 }) {
   const vaultKp = Keypair.fromSecret(vaultMasterSecret);
   const freelancerKp = Keypair.fromSecret(freelancerSecret);
   const vaultAccount = await server.loadAccount(vaultKp.publicKey());
   const amt = formatXlm(amountXlm);
+  const doSweep = Boolean(buyerPublicKey && sweepReserveToBuyer);
+  const opCount = doSweep ? 3 : 1;
 
-  const tx = new TransactionBuilder(vaultAccount, {
-    fee: BASE_FEE,
+  const builder = new TransactionBuilder(vaultAccount, {
+    fee: String(Number(BASE_FEE) * opCount),
     networkPassphrase: NETWORK_PASSPHRASE,
   })
-    .addMemo(Memo.text("OV-2of2-Release"))
+    .addMemo(Memo.text(doSweep ? "OV-2of2-Sweep" : "OV-2of2-Release"))
     .addOperation(
       Operation.payment({
         destination: destinationPublicKey,
         asset: Asset.native(),
         amount: amt,
       })
-    )
-    .setTimeout(60)
-    .build();
+    );
 
+  if (doSweep) {
+    builder
+      .addOperation(
+        Operation.setOptions({
+          lowThreshold: 1,
+          medThreshold: 1,
+          highThreshold: 1,
+          signer: { ed25519PublicKey: freelancerKp.publicKey(), weight: 0 },
+        })
+      )
+      .addOperation(
+        Operation.accountMerge({
+          destination: buyerPublicKey,
+        })
+      );
+  }
+
+  const tx = builder.setTimeout(60).build();
   tx.sign(vaultKp, freelancerKp);
   const submitted = await server.submitTransaction(tx);
 
   return {
-    action: "multisig_release",
+    action: doSweep ? "multisig_release_sweep" : "multisig_release",
     vaultPublicKey: vaultKp.publicKey(),
     destinationPublicKey,
     amountXlm: amt,
+    reserveSweptTo: doSweep ? buyerPublicKey : null,
     hash: submitted.hash,
     ledger: submitted.ledger,
     explorerUrl: expertTxUrl(submitted.hash),
@@ -423,7 +524,7 @@ export async function releaseMultisigPayment({
 
 /**
  * Mode C: Native Layer-1 2-of-3 Arbitrated Dispute Vault.
- * Permanently neuters the vault master key (masterWeight = 0) and installs
+ * Permanently neuters vault master key (masterWeight = 0) and installs
  * three equal-weight ed25519 signers: Buyer (1), Freelancer (1), Arbiter (1),
  * with low/med/high thresholds = 2. Any two parties can settle or refund.
  */
@@ -448,7 +549,6 @@ export async function createArbitratedVault({
     throw new Error("Buyer, Freelancer, and Arbiter must be 3 distinct public keys.");
   }
 
-  // Reserve buffer covers base reserve (1.0 XLM) + 3 extra ed25519 signers (1.5 XLM) + fee headroom.
   const reserveBuffer = 3.0;
   const startingBalance = (depositNum + reserveBuffer).toFixed(7);
   const proofHash = deliverableSpec && deliverableSpec.trim()
@@ -512,8 +612,9 @@ export async function createArbitratedVault({
 }
 
 /**
- * Resolve/release a Mode C 2-of-3 Arbitrated Vault using ANY two authorized signers
- * (Buyer + Freelancer happy path, Freelancer + Arbiter payout, or Buyer + Arbiter refund).
+ * Resolve/release a Mode C 2-of-3 Arbitrated Vault using ANY two authorized signers.
+ * When buyerPublicKey + allSigners are provided and sweepReserve=true, atomically
+ * removes all 3 signers, zeroes thresholds, and merges the reserve back to Buyer.
  */
 export async function releaseArbitratedVault({
   vaultPublicKey,
@@ -522,6 +623,9 @@ export async function releaseArbitratedVault({
   destinationPublicKey,
   amountXlm,
   resolutionNote = "",
+  buyerPublicKey = null,
+  allSigners = null,
+  sweepReserve = false,
   server = createHorizonServer(),
 }) {
   const s1 = Keypair.fromSecret(signer1Secret);
@@ -532,8 +636,21 @@ export async function releaseArbitratedVault({
     ? await sha256Hex(resolutionNote.trim())
     : null;
 
-  const tx = new TransactionBuilder(vaultAccount, {
-    fee: BASE_FEE,
+  const canSweep = Boolean(
+    sweepReserve &&
+    buyerPublicKey &&
+    s2 &&
+    Array.isArray(allSigners) &&
+    allSigners.length === 3
+  );
+  const nonSignerPub = canSweep
+    ? allSigners.find((k) => k !== s1.publicKey() && k !== s2.publicKey())
+    : null;
+  const doSweep = Boolean(canSweep && nonSignerPub);
+  const opCount = doSweep ? 5 : 1;
+
+  const builder = new TransactionBuilder(vaultAccount, {
+    fee: String(Number(BASE_FEE) * opCount),
     networkPassphrase: NETWORK_PASSPHRASE,
   })
     .addMemo(resolutionHash ? Memo.hash(resolutionHash) : Memo.text("OV-2of3-Resolve"))
@@ -543,10 +660,39 @@ export async function releaseArbitratedVault({
         asset: Asset.native(),
         amount: amt,
       })
-    )
-    .setTimeout(60)
-    .build();
+    );
 
+  if (doSweep) {
+    builder
+      .addOperation(
+        Operation.setOptions({
+          lowThreshold: 1,
+          medThreshold: 1,
+          highThreshold: 1,
+          signer: { ed25519PublicKey: nonSignerPub, weight: 0 },
+        })
+      )
+      .addOperation(
+        Operation.setOptions({
+          signer: { ed25519PublicKey: s2.publicKey(), weight: 0 },
+        })
+      )
+      .addOperation(
+        Operation.setOptions({
+          lowThreshold: 0,
+          medThreshold: 0,
+          highThreshold: 0,
+          signer: { ed25519PublicKey: s1.publicKey(), weight: 0 },
+        })
+      )
+      .addOperation(
+        Operation.accountMerge({
+          destination: buyerPublicKey,
+        })
+      );
+  }
+
+  const tx = builder.setTimeout(60).build();
   if (s2) {
     tx.sign(s1, s2);
   } else {
@@ -555,10 +701,11 @@ export async function releaseArbitratedVault({
   const submitted = await server.submitTransaction(tx);
 
   return {
-    action: "arbitrated_release",
+    action: doSweep ? "arbitrated_release_sweep" : "arbitrated_release",
     vaultPublicKey,
     destinationPublicKey,
     amountXlm: amt,
+    reserveSweptTo: doSweep ? buyerPublicKey : null,
     signers: s2 ? [s1.publicKey(), s2.publicKey()] : [s1.publicKey()],
     resolutionHash,
     hash: submitted.hash,
@@ -568,7 +715,7 @@ export async function releaseArbitratedVault({
 }
 
 /**
- * Freighter Wallet Extension helpers (optional mainnet/testnet UX path; safe in Node).
+ * Freighter Wallet Extension helpers (optional signing path; safe in Node).
  */
 export function detectFreighter() {
   if (typeof window === "undefined") return false;
@@ -635,6 +782,32 @@ export async function submitSignedXdr(signedXdr, server = createHorizonServer())
     ledger: submitted.ledger,
     explorerUrl: expertTxUrl(submitted.hash),
   };
+}
+
+export async function signAndSubmitWithFreighter({
+  buyerPublicKey,
+  freelancerPublicKey,
+  amountXlm,
+  timeoutSeconds = 86400,
+  deliverableSpec = "",
+  server = createHorizonServer(),
+}) {
+  if (!detectFreighter()) {
+    throw new Error("Freighter extension not detected.");
+  }
+  const api = window.freighterApi || window.freighter;
+  const { xdr, proofHash } = await buildUnsignedMilestoneXdr({
+    buyerPublicKey,
+    freelancerPublicKey,
+    amountXlm,
+    timeoutSeconds,
+    deliverableSpec,
+    server,
+  });
+  const signed = await api.signTransaction(xdr, { networkPassphrase: NETWORK_PASSPHRASE });
+  const signedXdr = typeof signed === "string" ? signed : signed.signedTxXdr;
+  const submitted = await submitSignedXdr(signedXdr, server);
+  return { ...submitted, proofHash };
 }
 
 export async function listClaimableBalancesFor(publicKey, server = createHorizonServer()) {
