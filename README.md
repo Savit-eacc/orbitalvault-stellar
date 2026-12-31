@@ -1,46 +1,38 @@
-# OrbitalVault
+# OrbitalVault v2.0
 
-Zero-custody milestone escrow built directly on **Stellar Layer 1** for freelancers, small agencies, and independent contractors. Built for **Stellar Hacks: Full Orbit** on DoraHacks.
+Zero-custody milestone and arbitrated dispute escrow built directly on **Stellar Layer 1** for freelancers, small agencies, and independent contractors. Built for **Stellar Hacks: Full Orbit** on DoraHacks.
 
 - **Live Demo (GitHub Pages):** https://savit-eacc.github.io/orbitalvault-stellar/
 - **Repository:** https://github.com/Savit-eacc/orbitalvault-stellar
 - **Network:** Stellar Testnet (`https://horizon-testnet.stellar.org`)
 
-## Why Native Stellar Instead of a Custom Escrow Server
+## Three Native Layer-1 Escrow Modes
 
-Independent contractors lose 3% to 10% in platform fees and wait days for payout holds. OrbitalVault eliminates the custodian by exposing two native Layer-1 Stellar primitives directly in the browser with zero backend:
+1. **Mode A: Atomic Multi-Milestone Batch (`createMilestoneBatch` / `claimMilestone` / `reclaimExpiredMilestone`)**
+   - Locks 1 to 5 time-locked Claimable Balances in one atomic transaction with one fee envelope and a SHA-256 deliverable spec hash anchored via `Memo.hash`.
+2. **Mode B: 2-of-2 Co-Signed Bilateral Vault (`createMultisigVault` / `releaseMultisigPayment`)**
+   - Dedicated vault account with `low/med/highThreshold = 2`, vault key weight `1`, Freelancer signer weight `1`. Single-signature attempts fail on-chain with `tx_bad_auth`.
+3. **Mode C: 2-of-3 Arbitrated Dispute Vault (`createArbitratedVault` / `releaseArbitratedVault`)**
+   - Permanently neuters the vault master key (`masterWeight = 0`) and installs three equal-weight ed25519 signers (Buyer, Freelancer, Arbiter) with `thresholds = 2`. Supports happy-path settlement (Buyer + Freelancer), dispute payout (Freelancer + Arbiter), or refund (Buyer + Arbiter), stamping resolution notes on-chain with `Memo.hash`.
 
-1. **Mode A: Time-Locked Claimable Balance (`createMilestoneEscrow` / `claimMilestone` / `reclaimExpiredMilestone`)**
-   - Uses `Operation.createClaimableBalance` with two opposing native predicates:
-     - **Freelancer:** `Claimant.predicateBeforeRelativeTime(timeoutSeconds)`
-     - **Buyer (auto-refund):** `Claimant.predicateNot(Claimant.predicateBeforeRelativeTime(timeoutSeconds))`
-   - Neither party relies on a third-party arbiter or off-chain cron job.
-2. **Mode B: 2-of-2 Co-Signed Multi-Sig Vault (`createMultisigVault` / `releaseMultisigPayment`)**
-   - Creates a dedicated vault account and sets `lowThreshold = medThreshold = highThreshold = 2` with Buyer/vault master weight `1` and Freelancer signer weight `1`.
-   - Single-signature spend attempts fail on-chain with `tx_bad_auth`. Release requires both parties to co-sign.
+Also includes optional **Freighter wallet extension** helpers (`detectFreighter`, `connectFreighter`, `buildUnsignedMilestoneXdr`, `submitSignedXdr`) and **1-click Audit Receipt JSON export** in the UI.
 
-## Quick Verification
+## Verified Live Stellar Testnet Transactions (`npm test` -> `3 / 3 PASS`)
+
+- **Mode A Atomic Batch Create (`Memo.hash`: `568317a07f864e98e5e4044be965c04b1d01f145a7bf9abea4cb2dc331a0b669`):** https://stellar.expert/explorer/testnet/tx/9cdd68c64603d707b1e62ef66c5101e99850c08e56ea861ffdc552e2b4ec2234
+- **Mode A Milestone 1 Claim:** https://stellar.expert/explorer/testnet/tx/5e5e45082617bbb2e4692bf1f111f525e05480fb974991a7a74ce67b2eb29116
+- **Mode B 2-of-2 Vault Create (`tx_bad_auth` rejected on solo signer):** https://stellar.expert/explorer/testnet/tx/03ace259f2ff49e513c7b11e80cd9f4cf97b41c2794b96b242f9e0fade0190e6
+- **Mode B 2-of-2 Co-Signed Release:** https://stellar.expert/explorer/testnet/tx/4dbd7151b0291506ca897df316bb8a6db96840724c33eedc5139407a5e3855f3
+- **Mode C 2-of-3 Arbitrated Vault (`masterWeight=0`, `Memo.hash`: `05522063b57fcf156c8c07ed1c203446fcd4cc02e4d8691eabefdbef62bec4e3`):** https://stellar.expert/explorer/testnet/tx/f199355934c8a2f303b5cba8dfaea45127ba9d97a84e143756412a66bb010893
+- **Mode C Freelancer + Arbiter Dispute Resolution:** https://stellar.expert/explorer/testnet/tx/0e8bd9c88cac077d085ab72eda53e73b21e7c0f76b78f42def2e25de68761c
+
+## Run & Verify Locally
 
 ```bash
 npm install
-npm test          # Runs real live Stellar Testnet integration tests (both modes + tx_bad_auth check)
-npm run build     # Bundles src/browser.mjs into dist/orbitalvault.bundle.js via esbuild
+npm test          # 3/3 live Stellar Testnet integration tests + tx_bad_auth checks
+npm run build     # esbuild bundle -> dist/orbitalvault.bundle.js (479.7 KB)
 ```
-
-## Verified Live Stellar Testnet Transactions (from `npm test`)
-
-- **Mode A Create (Time-Locked Claimable Balance):** https://stellar.expert/explorer/testnet/tx/c09d4447940547f9b8f562fe4e2507b2154d23b3bc436e927e68d92d64cdea36
-- **Mode A Claim (Freelancer Settlement):** https://stellar.expert/explorer/testnet/tx/6116f6e264515fab2fc67bf2413ea47aa7a7980b8621af10fa32ede9b9d4024f
-- **Mode B Vault Create (2-of-2 Multi-Sig, `medThreshold=2`):** https://stellar.expert/explorer/testnet/tx/3238278167cf425bfc61763ac89b203e7d67a42e85946bd8efceb1699b8b9a27
-- **Mode B Co-Signed Release:** https://stellar.expert/explorer/testnet/tx/40768ba8f1a10f7d547c370f87360cf50fedab4d47bd2f2b4ecb5825e45b2259
-
-## File Structure
-
-- `src/escrow.mjs`: Pure Stellar SDK (`@stellar/stellar-sdk`) escrow primitives for Horizon Testnet.
-- `src/browser.mjs`: Browser bundle entry point compiled into `dist/orbitalvault.bundle.js`.
-- `test/escrow.test.mjs`: Live Stellar Testnet integration tests covering Claimable Balance creation/claim and 2-of-2 Multi-Sig vault creation, unauthorized single-signer rejection, and co-signed release.
-- `index.html`: Zero-backend quiet-luxury web interface with live Friendbot funding, escrow locking, settlement, and direct Stellar Expert links.
-- `DORAHACKS_SUBMISSION.md`: Copy-paste submission text and judge walkthrough.
 
 ## Safety Note
 
